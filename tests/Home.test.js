@@ -47,3 +47,12 @@ test("test buttons are redered correctly", async () => {
     expect(likeBtn).toBeInTheDocument();
 })
 
+test("test img is loaded correctly", async () => {
+    await act( () => {
+        render(<Home/>)
+    })
+    const imageElement = screen.getByTestId("dog-image")
+    
+    expect(imageElement).toBeInTheDocument();
+    expect(imageElement).toHaveAttribute("src", TEST_URL);
+})
