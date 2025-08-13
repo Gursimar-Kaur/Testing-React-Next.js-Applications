@@ -84,3 +84,30 @@ test("test if img is changed to new one after like", async () => {
     expect(newImageElement).toHaveAttribute("src", NEW_URL);
 })
 
+test("test if img is changed to new one after nope", async () => {
+    await act( () => {
+        render(<Home/>)
+    })
+    const NEW_SEC_URL = "https:\/\/images.dog.ceo\/breeds\/hound-afghan\/n02088094_13879.jpg"
+
+    // create a new request 
+    server.use(
+         http.get(`${BASE_URL}/api/breeds/image/random`, () => {
+        return HttpResponse.json(
+            {"status":"success",
+            "message": NEW_SEC_URL,
+            }
+        )
+    }) 
+    )
+   
+    const nopeBtn = screen.getByText("Nope");
+
+    await act(async() => {
+        nopeBtn.click()
+    })
+    let newImageElement = screen.getByTestId("dog-image")
+    expect(newImageElement).toHaveAttribute("src", NEW_SEC_URL);
+})
+
+
