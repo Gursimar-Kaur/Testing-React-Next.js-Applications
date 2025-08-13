@@ -56,3 +56,31 @@ test("test img is loaded correctly", async () => {
     expect(imageElement).toBeInTheDocument();
     expect(imageElement).toHaveAttribute("src", TEST_URL);
 })
+
+test("test if img is changed to new one after like", async () => {
+    await act( () => {
+        render(<Home/>)
+    })
+    const NEW_URL = "https:\/\/images.dog.ceo\/breeds\/mountain-bernese\/n02107683_4782.jpg"
+
+    // create a new request 
+    server.use(
+         http.get(`${BASE_URL}/api/breeds/image/random`, () => {
+        // respond using a mocked JSON body
+        return HttpResponse.json(
+            {"status":"success",
+            "message": NEW_URL,
+            }
+        )
+    }) 
+    )
+   
+    const likeBtn = screen.getByText("Like")
+
+    await act(async() => {
+        likeBtn.click()
+    })
+    let newImageElement = screen.getByTestId("dog-image")
+    expect(newImageElement).toHaveAttribute("src", NEW_URL);
+})
+
