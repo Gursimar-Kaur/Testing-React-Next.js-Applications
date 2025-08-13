@@ -1,0 +1,37 @@
+import { render, screen, act} from '@testing-library/react';
+import '@testing-library/jest-dom'
+
+import { http,HttpResponse } from 'msw'; // this will essentially mock the rest calls.
+import { setupServer } from 'msw/node'; // we'll set up a "mocked" server
+
+import { BASE_URL } from '../utils/api/base.js'; // we'll need this for our "mocked" server
+import Home from '../pages/index.js'
+const TEST_URL = 'https:\/\/images.dog.ceo\/breeds\/terrier-cairn\/n02096177_342.jpg';
+
+const server = setupServer(
+    http.get(`${BASE_URL}/api/breeds/image/random`, () => {
+        // respond using a mocked JSON body
+        return HttpResponse.json(
+            {"status":"success",
+            "message": TEST_URL,
+            }
+        )
+    }) 
+);
+ 
+beforeAll(() => {
+  server.listen();
+});
+afterEach(() => server.resetHandlers());
+afterAll(() => {
+  server.close();
+});
+
+test("test title is redered correctly", async () => {
+    await act( () => {
+        render(<Home/>)
+    })
+    const titleElement = screen.getByText("Welcome to Dinder")
+    
+    expect(titleElement).toBeInTheDocument();
+})
