@@ -35,3 +35,15 @@ test("test title is redered correctly", async () => {
     
     expect(titleElement).toBeInTheDocument();
 })
+
+test("test buttons are redered correctly", async () => {
+    await act( () => {
+        render(<Home/>)
+    })
+    const nopeBtn = screen.getByText("Nope");
+    const likeBtn = screen.getByText("Like")
+    
+    expect(nopeBtn).toBeInTheDocument();
+    expect(likeBtn).toBeInTheDocument();
+})
+
