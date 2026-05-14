@@ -1,12 +1,79 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/ayFew8g5)
-# Assignment 5
+## Automated Testing with Jest and Mock Service Worker
 
-Read the [PDF Attached](./DMIT2008-Assignment-5.pdf)
+This project demonstrates automated testing for the Dinder application using Jest, React Testing Library, Mock Service Worker, and Next.js. The purpose of this assignment was to ensure that the application behaves correctly and remains stable as new features are added.
 
-## Important note about progress on the assignments
+### Project Setup and Configuration
 
-- **You must demonstrate incremental development of your solution.**
-- This means that you must begin work on your solution as soon as possible and commit often to the assignment repository.
-- Each commit must demonstrate functional improvements to the solution.
-- If you submit code that differs greatly from what was demonstrated in class, it must be documented (e.g. comments) and you may be asked to provide a verbal explanation of how the code works to your instructor.
-- **Failure to show incremental work during the assignment period, or failure to document techniques used that were not shown in class, will result in loss of marks of up to 50%.**
+* Installed all required testing dependencies:
+
+  * Jest
+  * React Testing Library
+  * Isomorphic Fetch
+  * Mock Service Worker (MSW)
+* Configured Jest to work with the Next.js application by creating the necessary Jest and Next.js configuration files.
+* Added a `test` script to `package.json` to run:
+
+```bash
+npx jest --watch
+```
+
+### Mocking External API Requests
+
+To avoid making real HTTP requests during testing, Mock Service Worker was configured to intercept requests to the [Dog CEO API](https://dog.ceo/dog-api/?utm_source=chatgpt.com) endpoint:
+
+```text
+https://dog.ceo/api/breeds/image/random
+```
+
+The mocked API response returns a constant `TEST_URL` in the following format:
+
+```json
+{
+  "status": "success",
+  "message": "TEST_URL"
+}
+```
+
+The mock server is initialized before all tests using `server.listen()` and closed after all tests using `server.close()`.
+
+### Automated Tests Implemented
+
+The following test cases were written in `tests/Home.test.js`:
+
+#### 1. Title Rendering Test
+
+Verified that the application title is rendered correctly when the Home component loads.
+
+#### 2. Button Rendering Test
+
+Confirmed that both **Like** and **Nope** buttons are displayed on the page.
+
+#### 3. Image Loading Test
+
+Checked that:
+
+* The dog image is rendered successfully.
+* The image element is present using its `data-testid`.
+* The image `src` attribute matches the mocked `TEST_URL`.
+
+### Bonus Tests
+
+Additional tests were implemented to verify dynamic behavior:
+
+#### 4. Like Button Reload Test
+
+Confirmed that clicking the **Like** button fetches and displays a new dog image.
+
+#### 5. Nope Button Reload Test
+
+Confirmed that clicking the **Nope** button also fetches and displays a new dog image.
+
+### Outcome
+
+All automated tests pass successfully, validating that:
+
+* The page renders essential UI elements correctly.
+* API calls are mocked reliably.
+* User interactions trigger the expected updates to the displayed dog image.
+
+This project highlights practical experience with unit and integration testing in React and Next.js applications, including API mocking and user interaction testing.
